@@ -20,7 +20,6 @@ import net.minestom.server.adventure.audience.PacketGroupingAudience;
 import net.minestom.server.coordinate.CoordConversion;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.old.EntityCreature;
 import net.minestom.server.entity.ExperienceOrb;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
@@ -722,19 +721,6 @@ public abstract class Instance implements Block.Getter, Block.Setter, Biome.Gett
     @Override
     public Set<Player> getPlayers() {
         return entityTracker.entities(EntityTracker.Target.PLAYERS);
-    }
-
-    /**
-     * Gets the creatures in the instance;
-     *
-     * @return an unmodifiable {@link Set} containing all the creatures in the instance
-     */
-    @Deprecated
-    public Set<EntityCreature> getCreatures() {
-        return entityTracker.entities().stream()
-                .filter(EntityCreature.class::isInstance)
-                .map(entity -> (EntityCreature) entity)
-                .collect(Collectors.toUnmodifiableSet());
     }
 
     /**

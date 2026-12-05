@@ -8,7 +8,6 @@ import net.minestom.server.command.builder.arguments.ArgumentEnum;
 import net.minestom.server.command.builder.arguments.ArgumentType;
 import net.minestom.server.command.builder.condition.Conditions;
 import net.minestom.server.command.builder.exception.ArgumentSyntaxException;
-import net.minestom.server.entity.old.EntityCreature;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.metadata.animal.HorseMeta;
@@ -55,17 +54,17 @@ public class HorseCommand extends Command {
     }
 
     private static void onHorseCommand(CommandSender sender, CommandContext context) {
-        var player = (Player) sender;
-
-        boolean baby = context.get("baby");
-        HorseMeta.Marking marking = context.get("marking");
-        HorseMeta.Variant variant = context.get("variant");
-        var horse = new EntityCreature(EntityType.HORSE);
-        var meta = (HorseMeta) horse.getEntityMeta();
-        meta.setBaby(baby);
-        meta.setVariantAndMarking(variant, marking);
-        //noinspection ConstantConditions - It should be impossible to execute a command without being in an instance
-        horse.setInstance(player.getInstance(), player.getPosition()).join();
+//        var player = (Player) sender;
+//
+//        boolean baby = context.get("baby");
+//        HorseMeta.Marking marking = context.get("marking");
+//        HorseMeta.Variant variant = context.get("variant");
+//        var horse = new EntityCreature(EntityType.HORSE);
+//        var meta = (HorseMeta) horse.getEntityMeta();
+//        meta.setBaby(baby);
+//        meta.setVariantAndMarking(variant, marking);
+//        //noinspection ConstantConditions - It should be impossible to execute a command without being in an instance
+//        horse.setInstance(player.getInstance(), player.getPosition()).join();
     }
 
 }

@@ -95,13 +95,6 @@ module net.minestom.server {
     exports net.minestom.server.entity.metadata.villager;
     exports net.minestom.server.entity.metadata.water;
     exports net.minestom.server.entity.metadata.water.fish;
-    exports net.minestom.server.entity.old;
-    exports net.minestom.server.entity.old.navigation;
-    exports net.minestom.server.entity.old.navigation.data;
-    exports net.minestom.server.entity.old.navigation.types;
-    exports net.minestom.server.entity.old.pathfinding;
-    exports net.minestom.server.entity.old.pathfinding.followers;
-    exports net.minestom.server.entity.old.pathfinding.generators;
     exports net.minestom.server.entity.vehicle;
     exports net.minestom.server.entity.view;
     exports net.minestom.server.event;

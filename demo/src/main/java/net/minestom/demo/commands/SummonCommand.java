@@ -14,7 +14,6 @@ import net.minestom.server.entity.EntityMob;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.Player;
-import net.minestom.server.entity.old.navigation.PathNavigator;
 import net.minestom.server.utils.location.RelativeVec;
 
 public class SummonCommand extends Command {
@@ -35,7 +34,7 @@ public class SummonCommand extends Command {
         ));
         entityClass = ArgumentType.Enum("class", EntityClass.class)
                 .setFormat(ArgumentEnum.Format.LOWER_CASED)
-                .setDefaultValue(EntityClass.MOB);
+                .setDefaultValue(EntityClass.LIVING);
         addSyntax(this::execute, entity, pos, entityClass);
         setDefaultExecutor((sender, _) -> sender.sendMessage("Usage: /summon <type> <x> <y> <z> <class>"));
     }
@@ -49,8 +48,8 @@ public class SummonCommand extends Command {
     @SuppressWarnings("unused")
     enum EntityClass {
         BASE(Entity::new),
-        LIVING(LivingEntity::new),
-        MOB(type -> new EntityMob(type, PathNavigator.Type.GROUND));
+        LIVING(LivingEntity::new);
+
         private final EntityFactory factory;
 
         EntityClass(EntityFactory factory) {

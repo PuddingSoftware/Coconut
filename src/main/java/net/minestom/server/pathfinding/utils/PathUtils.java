@@ -3,6 +3,7 @@ package net.minestom.server.pathfinding.utils;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Point;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityMob;
 import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
@@ -30,9 +31,9 @@ public final class PathUtils {
     private PathUtils() {
     }
 
-    public static void drawPath(@NotNull EntityMob mob,
+    public static void drawPath(@NotNull UUID entityUuid,
                                 @NotNull Path path) {
-        ACTIVE_TASKS.compute(mob.getUuid(), (_, task) -> {
+        ACTIVE_TASKS.compute(entityUuid, (_, task) -> {
             if (task != null) {
                 // there is already an active draw path task, cancel the previous one
                 task.cancel();

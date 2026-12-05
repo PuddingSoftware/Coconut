@@ -1,4 +1,4 @@
-rootProject.name = "minestom"
+rootProject.name = "coconut"
 
 includeBuild("build-src")
 

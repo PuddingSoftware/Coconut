@@ -15,7 +15,6 @@ import net.minestom.server.entity.EntityMob;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.Player;
-import net.minestom.server.entity.old.navigation.PathNavigator;
 import net.minestom.server.instance.block.Block;
 
 import java.util.Random;
@@ -37,7 +36,7 @@ public class SummonRandomCommand extends Command {
         squareRadius = ArgumentType.Integer("radius");
         entityClass = ArgumentType.Enum("class", SummonCommand.EntityClass.class)
                 .setFormat(ArgumentEnum.Format.LOWER_CASED)
-                .setDefaultValue(SummonCommand.EntityClass.MOB);
+                .setDefaultValue(SummonCommand.EntityClass.LIVING);
         amount = ArgumentType.Integer("amount");
 
         addSyntax(this::execute, entity, squareRadius, entityClass, amount);
@@ -78,8 +77,7 @@ public class SummonRandomCommand extends Command {
     @SuppressWarnings("unused")
     enum EntityClass {
         BASE(Entity::new),
-        LIVING(LivingEntity::new),
-        MOB(type -> new EntityMob(type, PathNavigator.Type.GROUND));
+        LIVING(LivingEntity::new);
         private final EntityFactory factory;
 
         EntityClass(EntityFactory factory) {
